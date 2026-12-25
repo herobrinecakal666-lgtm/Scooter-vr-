@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-SCOOTER HERO VR – WebXR Test</title>
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<style>
+html,body{margin:0;background:#080d16;color:#fff;font:16px system-ui}
+#info{position:fixed;z-index:5;top:10px;left:10px;right:10px;max-width:560px;margin:auto;padding:12px 14px;background:#101b2cdd;border:1px solid #39506d;border-radius:12px}
+#info b{color:#69e8ff}#info p{margin:5px 0;font-size:13px;color:#d1dbea}
+</style>
+</head>
+<body>
+<div id="info">
+<b>E-SCOOTER HERO VR · WebXR-Prototyp 0.1</b>
+<p>Für den VR-Test: Seite im Meta-Quest-Browser über eine HTTPS-Adresse öffnen und „VR betreten“ wählen. Hand Tracking in den Quest-Einstellungen aktivieren. Alternativ Controller benutzen.</p>
+<p>Hinweis: Dies ist ein früher 3D-Test mit vereinfachtem Scooter-Modell – noch keine finale Grafik oder APK.</p>
+</div>
+<a-scene renderer="colorManagement:true; antialias:true" background="color: #080d16"
+         webxr="optionalFeatures: hand-tracking, local-floor"
+         vr-mode-ui="enabled: true">
+  <a-assets>
+    <a-mixin id="metal" material="color:#aab8c9; metalness:0.72; roughness:0.28"></a-mixin>
+    <a-mixin id="red" material="color:#e52d46; metalness:0.45; roughness:0.32"></a-mixin>
+  </a-assets>
+
+  <!-- Garage -->
+  <a-plane rotation="-90 0 0" width="30" height="30" material="color:#111a28; roughness:0.88"></a-plane>
+  <a-plane position="0 0.01 0" rotation="-90 0 0" width="18" height="18"
+           material="color:#172438; roughness:0.95"></a-plane>
+  <a-box position="0 3 -5" width="12" height="6" depth=".25" material="color:#172235"></a-box>
+  <a-box position="-5 1.5 -2" width=".25" height="3" depth="6" material="color:#202f43"></a-box>
+  <a-box position="5 1.5 -2" width=".25" height="3" depth="6" material="color:#202f43"></a-box>
+  <a-entity light="type:ambient; intensity:0.85"></a-entity>
+  <a-entity light="type:point; intensity:2.1; color:#ff334f" position="-3 4 -2"></a-entity>
+  <a-entity light="type:point; intensity:2; color:#43dfff" position="3 4 -3"></a-entity>
+  <a-text value="E-SCOOTER HERO  /  CUSTOM GARAGE" position="0 3.9 -4.82" align="center" width="8" color="#eaf6ff"></a-text>
+  <a-text value="G4 DUAL VESC EDITION" position="0 3.25 -4.78" align="center" width="6" color="#ff5268"></a-text>
+
+  <!-- Stylized custom G4 scooter, facing left -->
+  <a-entity id="scooter" position="0 0 0">
+    <!-- wheels -->
+    <a-cylinder position="-1.12 .43 0" radius=".43" height=".18" rotation="90 0 0" material="color:#080a0e; roughness:.92"></a-cylinder>
+    <a-cylinder position="1.15 .43 0" radius=".43" height=".18" rotation="90 0 0" material="color:#080a0e; roughness:.92"></a-cylinder>
+    <a-torus position="-1.12 .43 .105" radius=".28" radius-tubular=".035" material="color:#aab8c9; metalness:.7"></a-torus>
+    <a-torus position="1.15 .43 .105" radius=".28" radius-tubular=".035" material="color:#aab8c9; metalness:.7"></a-torus>
+    <!-- deck -->
+    <a-box position="0 .91 0" width="2.55" height=".22" depth=".48" material="color:#202733; metalness:.65; roughness:.32"></a-box>
+    <a-box position="0 .79 0" width="2.2" height=".06" depth=".5" material="color:#e52d46"></a-box>
+    <!-- stem and handlebar -->
+    <a-cylinder position="1.02 1.55 0" radius=".075" height="1.35" rotation="0 0 -12" material="color:#b9c6d6; metalness:.8"></a-cylinder>
+    <a-cylinder position="1.0 2.2 0" radius=".055" height="1.05" rotation="0 0 90" material="color:#dce7f5; metalness:.7"></a-cylinder>
+    <a-cylinder position=".48 2.2 0" radius=".08" height=".26" rotation="0 0 90" material="color:#111820"></a-cylinder>
+    <a-cylinder position="1.52 2.2 0" radius=".08" height=".26" rotation="0 0 90" material="color:#111820"></a-cylinder>
+    <!-- twin red controller housings as visual detail -->
+    <a-box position="-.2 1.12 .29" width=".43" height=".18" depth=".08" material="color:#c9233d; metalness:.45"></a-box>
+    <a-box position=".28 1.12 .29" width=".43" height=".18" depth=".08" material="color:#c9233d; metalness:.45"></a-box>
+    <a-text value="VESC 1" position="-.2 1.13 .34" rotation="-90 0 0" align="center" width="1.1" color="#fff"></a-text>
+    <a-text value="VESC 2" position=".28 1.13 .34" rotation="-90 0 0" align="center" width="1.1" color="#fff"></a-text>
+    <a-box position="-.65 1.08 0" width=".55" height=".14" depth=".34" material="color:#39495e"></a-box>
+  </a-entity>
+
+  <!-- Floating interactive menu; click with controller ray or gaze -->
+  <a-entity position="0 1.9 -2.8">
+    <a-plane width="2.6" height="1.55" material="color:#0d1828; opacity:.94; side:double"></a-plane>
+    <a-text value="GARAGE MENU" position="0 .58 .02" align="center" width="3.3" color="#66eaff"></a-text>
+    <a-text value="G4 Dual VESC  |  Level 1" position="0 .28 .02" align="center" width="2.7" color="#ffffff"></a-text>
+    <a-entity id="upgradeBtn" class="clickable" geometry="primitive:plane; width:1.75; height:.34"
+      material="color:#c9233d" position="0 -.12 .03"
+      text="value: VIRTUELLES MOTOR-UPGRADE; align:center; width:3.4; color:#ffffff"
+      animation__hover="property:material.color; startEvents:mouseenter; to:#ff5268; dur:120"
+      animation__out="property:material.color; startEvents:mouseleave; to:#c9233d; dur:120"></a-entity>
+    <a-text id="cashText" value="Spielgeld: 1000 Credits" position="0 -.48 .03" align="center" width="2.7" color="#b9f4ff"></a-text>
+    <a-text id="hintText" value="Klicke das Upgrade (nur Spielwerte)" position="0 -.68 .03" align="center" width="2.4" color="#9aabc0"></a-text>
+  </a-entity>
+
+  <!-- VR input: controller ray plus hand tracking entities -->
+  <a-entity id="leftHand" hand-tracking-controls="hand: left; modelStyle: mesh; color: #5ee7ff"
+            raycaster="objects: .clickable; far: 4" cursor="rayOrigin: entity; fuse: false"></a-entity>
+  <a-entity id="rightHand" hand-tracking-controls="hand: right; modelStyle: mesh; color: #ff5268"
+            raycaster="objects: .clickable; far: 4" cursor="rayOrigin: entity; fuse: false"></a-entity>
+  <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 4"></a-entity>
+  <a-entity camera look-controls position="0 1.65 3.4">
+    <a-cursor fuse="false" raycaster="objects: .clickable; far: 5" material="color:#5ee7ff"></a-cursor>
+  </a-entity>
+</a-scene>
+<script>
+let credits=1000, upgraded=false;
+const btn=document.querySelector('#upgradeBtn');
+btn.addEventListener('click',()=>{
+ const hint=document.querySelector('#hintText');
+ const cash=document.querySelector('#cashText');
+ if(upgraded){hint.setAttribute('value','Upgrade bereits gekauft!');return;}
+ if(credits<300){hint.setAttribute('value','Nicht genug Credits.');return;}
+ credits-=300;upgraded=true;
+ cash.setAttribute('value','Spielgeld: '+credits+' Credits');
+ hint.setAttribute('value','Motor-Upgrade gekauft! (Simulation)');
+ btn.setAttribute('material','color:#247a58');
+ btn.setAttribute('text','value: UPGRADE GEKAUFT; align:center; width:3.4; color:#ffffff');
+});
+</script>
+</body>
+</html>
